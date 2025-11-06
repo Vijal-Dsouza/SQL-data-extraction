@@ -29,21 +29,18 @@ def extract_sql_info(sql_text):
     }
 
 def main():
-    print("🚀 Script started")
     if len(sys.argv) != 2:
-        print("❌ Usage: python main.py <sql_file>")
+        print("Enter sql file path")
         sys.exit(1)
 
     sql_file = sys.argv[1]
 
     if not os.path.exists(sql_file):
-        print(f"❌ File not found: {sql_file}")
+        print(f"File not found: {sql_file}")
         sys.exit(1)
 
     with open(sql_file, 'r', encoding='utf-8') as f:
         sql_text = f.read()
-
-    print(f"📘 Reading from {sql_file} ...")
 
     extracted_info = extract_sql_info(sql_text)
 
@@ -52,7 +49,7 @@ def main():
     with open(json_filename, 'w', encoding='utf-8') as json_file:
         json.dump(extracted_info, json_file, indent=4)
 
-    print(f"✅ Extracted information saved to {json_filename}")
+    print(f"Extracted information saved to {json_filename}")
 
 if __name__ == "__main__":
     main()
